@@ -58,3 +58,10 @@ API docs: http://127.0.0.1:8000/docs
 - Online deployment
 - PostgreSQL database
 - User authentication and automated tests
+
+
+**Live app:** https://used-car-price-app-hbsgzemrqohhqs9gha7cdg.streamlit.app/
+
+**API docs:** https://used-car-price-app.onrender.com/docs
+
+The free API server sleeps when idle, so the first request may be slow.
