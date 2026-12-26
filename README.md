@@ -1,20 +1,27 @@
 # CarDaam: Used Car Price Predictor
 
+**Live app:** https://used-car-price-app-hbsgzemrqohhqs9gha7cdg.streamlit.app/
+
+**API docs:** https://used-car-price-app.onrender.com/docs
+
+The free API server sleeps when idle, so the first request may be slow.
+
 A web app that estimates the price of a used car (in ₹ lakh) from its model, year, kilometres driven, fuel, transmission, owner history and city.
 
 ## Features
+- Sign up and login with Supabase Auth; each user sees only their own history
 - Price prediction through a FastAPI backend with input validation
 - Streamlit frontend with Predict, History, Insights and About pages
-- Prediction history stored in SQLite, with CSV download
+- Prediction history stored in Supabase (PostgreSQL), with CSV download
 - Charts of median price by city and by car age
 
 ## Architecture
 ```mermaid
 flowchart LR
     U[User] --> S[Streamlit app]
-    S -->|POST /predict| A[FastAPI]
+    S -->|token + requests| A[FastAPI]
     A --> M[LightGBM model]
-    S --> D[(SQLite history)]
+    A --> D[(Supabase PostgreSQL)]
 ```
 
 ## Model
@@ -41,6 +48,8 @@ pip install -r requirements.txt
 python -m uvicorn api:app --reload
 ```
 
+Set `SUPABASE_URL`, `SUPABASE_KEY` and `SUPABASE_PUBLISHABLE_KEY` before starting the API.
+
 In a second terminal:
 
 ```bash
@@ -52,16 +61,8 @@ API docs: http://127.0.0.1:8000/docs
 ## Limitations
 - The data is old, so estimates do not reflect current market prices.
 - Engine, power, mileage and seats are filled with typical values for the chosen model.
-- No user login; history is shared.
+- Email confirmation is off, and a page refresh logs the user out.
 
 ## Future improvements
-- Online deployment
-- PostgreSQL database
-- User authentication and automated tests
-
-
-**Live app:** https://used-car-price-app-hbsgzemrqohhqs9gha7cdg.streamlit.app/
-
-**API docs:** https://used-car-price-app.onrender.com/docs
-
-The free API server sleeps when idle, so the first request may be slow.
+- Automated tests
+- Rate limiting
